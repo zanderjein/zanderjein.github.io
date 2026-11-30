@@ -15,7 +15,7 @@ const SITE = {
   about: {
     sub: 'Bachelor\u2019s in Economics & Math, Minor in Chinese',
     text: [
-      'I\u2019m most interested in applying economics to health care and understanding what policy choices mean for patients. I\u2019m especially drawn to questions about access, affordability, and how policy interventions can improve the way care is delivered and paid for. I\u2019m also a big Health Affairs fan. Outside of academics, I debate, run, and make music!'
+      'I\u2019m most interested in applying economics to health care and understanding what policy choices mean for patients. I\u2019m especially drawn to questions about access, affordability, and how policy interventions can improve the way care is delivered and paid for. Outside of academics, I debate, run, and make music!'
     ]
   },
   work: {

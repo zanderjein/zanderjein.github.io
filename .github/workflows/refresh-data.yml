@@ -151,19 +151,25 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
 
+      # Goodreads shut off public shelf RSS feeds for every account in late
+      # October 2026 (they now return 404). Until it comes back, a Goodreads
+      # failure is a warning, not a red run, so a real Strava or WHOOP failure
+      # still stands out. The step keeps trying and resumes on its own.
+      - name: Note Goodreads
+        if: always() && steps.goodreads.outcome == 'failure'
+        run: echo "::warning title=Goodreads feed unavailable::The previous books.json was kept. Goodreads no longer serves public shelf feeds."
+
       # Runs last, so data from integrations that worked is still committed,
       # but the run shows red so a broken integration doesn't fail silently.
       - name: Report failed integrations
         if: >-
           always() && (
-          steps.goodreads.outcome == 'failure' ||
           steps.strava.outcome == 'failure' ||
           steps.strava_token.outcome == 'failure' ||
           steps.can_save.outcome == 'failure' ||
           steps.whoop.outcome == 'failure' ||
           steps.whoop_token.outcome == 'failure' )
         env:
-          GOODREADS: ${{ steps.goodreads.outcome }}
           STRAVA: ${{ steps.strava.outcome }}
           STRAVA_TOKEN: ${{ steps.strava_token.outcome }}
           CAN_SAVE: ${{ steps.can_save.outcome }}
@@ -178,9 +184,6 @@ jobs:
           fi
           if [ "$WHOOP_TOKEN" = failure ]; then
             echo "::error title=WHOOP token not saved::The next WHOOP refresh will be rejected. Run ~/whoop-token.sh again."
-          fi
-          if [ "$GOODREADS" = failure ]; then
-            echo "::error title=Goodreads refresh failed::The previous books.json was kept. Open the Goodreads step for the reason."
           fi
           if [ "$STRAVA" = failure ]; then
             echo "::error title=Strava refresh failed::The previous strava.json was kept. Open the Strava step for the reason."
